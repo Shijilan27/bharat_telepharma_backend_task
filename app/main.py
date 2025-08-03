@@ -10,8 +10,8 @@ from app.api.websocket import router as websocket_router
 from app.utils.logger import logger, log_request
 import time
 
-# Database tables will be created via Alembic migrations
-# Base.metadata.create_all(bind=engine)
+# Create database tables
+Base.metadata.create_all(bind=engine)
 
 # Create FastAPI app
 app = FastAPI(

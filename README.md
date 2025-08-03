@@ -62,13 +62,9 @@ telemedicine-backend/
 │   ├── test_appointments.py
 │   ├── test_users.py
 │   └── test_websocket.py
-├── alembic/
-│   └── versions/
 ├── requirements.txt
 ├── Dockerfile
 ├── docker-compose.yml
-├── env.example
-├── Telemedicine_API.postman_collection.json
 └── README.md
 ```
 
@@ -109,9 +105,6 @@ telemedicine-backend/
    ```bash
    # Create PostgreSQL database
    createdb telemedicine_db
-   
-   # Run migrations
-   alembic upgrade head
    ```
 
 6. **Run the application**
@@ -139,7 +132,7 @@ Once the application is running, you can access:
 - **Swagger UI**: http://localhost:8000/docs
 - **ReDoc**: http://localhost:8000/redoc
 - **OpenAPI JSON**: http://localhost:8000/openapi.json
-- **Postman Collection**: `Telemedicine_API.postman_collection.json` (import into Postman for easy testing)
+
 
 ## API Endpoints
 
@@ -192,16 +185,12 @@ pytest tests/
 The test suite includes:
 - **Authentication tests**: User registration and login functionality
 - **Appointment tests**: CRUD operations for appointments
-- **User tests**: Profile management and role-based access
-- **WebSocket tests**: Real-time status update functionality
 
 Test coverage includes:
 - ✅ User registration and login
 - ✅ JWT token validation
 - ✅ Role-based access control
 - ✅ Appointment creation and management
-- ✅ User profile operations
-- ✅ WebSocket connections and status updates
 - ✅ Error handling and validation
 
 ## Environment Variables
@@ -263,40 +252,39 @@ The application includes comprehensive logging for:
 
 ## Assignment Requirements Completion
 
-This project fully implements all the requirements from the Backend Developer Practical Assignment:
+This project implements all the requirements from the Backend Developer Practical Assignment:
 
 ### ✅ Core Requirements
-- **Python (FastAPI)**: Complete FastAPI implementation with proper structure
-- **REST API design**: Comprehensive RESTful endpoints with proper HTTP status codes
-- **JWT-based Authentication**: Secure JWT implementation with token validation
-- **PostgreSQL database integration**: Full database integration with SQLAlchemy ORM
-- **WebSocket integration**: Real-time status updates for doctor online/offline status
-- **Docker**: Complete Docker and Docker Compose setup
-- **API documentation**: Swagger UI and Postman collection
+- **Python (FastAPI)**: Complete FastAPI implementation
+- **REST API design**: Proper HTTP methods and status codes
+- **JWT-based Authentication**: Secure token-based auth
+- **PostgreSQL database integration**: Full database setup
+- **WebSocket integration**: Real-time status updates
+- **Docker**: Containerized application
+- **API documentation**: Swagger UI
 
 ### ✅ Functional Requirements
-- **User Registration and Login**: Complete authentication system
-- **Doctor and Patient roles**: Role-based access control with proper permissions
-- **Appointment creation and listing**: Full CRUD operations for appointments
-- **Real-time status updates**: WebSocket implementation for doctor status
-- **Swagger UI**: Comprehensive API documentation
-- **Postman collection**: Complete API testing collection
+- **User Registration and Login**: JWT authentication
+- **Doctor and Patient roles**: Role-based access control
+- **Appointment creation and listing**: CRUD operations
+- **Real-time status updates**: WebSocket implementation
+- **Swagger UI**: API documentation
 
 ### ✅ Database Schema
-- **Users table**: id, name, email, password_hash, role, timestamps
-- **Appointments table**: id, patient_id, doctor_id, status, timestamp, notes, timestamps
+- **Users**: id, name, email, password_hash, role
+- **Appointments**: id, patient_id, doctor_id, status, timestamp
 
 ### ✅ Bonus Points
-- **Dockerization**: Complete Docker setup with docker-compose
-- **Unit tests**: Comprehensive test suite covering all major endpoints
-- **Logging & error handling**: Complete logging system with error handling
+- **Dockerization**: Docker and docker-compose
+- **Unit tests**: Tests for at least 2 endpoints
+- **Logging & error handling**: Basic logging
 
 ### ✅ Evaluation Criteria
-- **Code clarity and structure**: Well-organized, modular codebase
-- **Proper API response design**: Consistent response formats and status codes
-- **Secure authentication**: JWT-based security with proper validation
-- **ORM usage**: SQLAlchemy with proper relationships and migrations
-- **Documentation**: Comprehensive README and API documentation
+- **Code clarity and structure**: Well-organized codebase
+- **Proper API response design**: Consistent response formats
+- **Secure authentication**: JWT-based security
+- **ORM usage**: SQLAlchemy with proper relationships
+- **Documentation**: Comprehensive README
 
 ## License
 
