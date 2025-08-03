@@ -286,6 +286,3 @@ This project implements all the requirements from the Backend Developer Practica
 - **ORM usage**: SQLAlchemy with proper relationships
 - **Documentation**: Comprehensive README
 
-## License
-
-This project is licensed under the MIT License. 
